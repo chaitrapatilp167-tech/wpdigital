@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Features — Digital Wallet Frontend</title>
+<meta name="description" content="Explore Digital Wallet Frontend features: instant transfers, virtual cards, multi-currency pockets, savings vaults, spend analytics, and bank-grade security." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+<div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
+  <img class="page-loader__logo" src="assets/logo.webp" alt="Stackly" />
+  <svg class="page-loader__spinner" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="page-loader__track" cx="24" cy="24" r="20" />
+    <circle class="page-loader__progress" cx="24" cy="24" r="20" />
+  </svg>
+  <p class="page-loader__text">Loading</p>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<main>
+  <section class="hero" style="position: relative; width: 100%; padding: 120px 24px 80px; background-image: url('assets/about_new_transfers.webp'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid var(--border);">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 7, 18, 0.45) 0%, rgba(3, 7, 18, 0.88) 100%); z-index: 1;"></div><div class="container" style="position: relative; z-index: 2; max-width: 850px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">Features</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #ffffff; margin-bottom: 18px; line-height: 1.15;">Everything your money needs in one wallet</h1>
+        <p style="font-size: 1.12rem; color: rgba(255, 255, 255, 0.9); margin: 0; line-height: 1.65; font-weight: 500;">
+          Digital Wallet Frontend brings transfers, cards, savings vaults, and spend tracking into a single secure dashboard — clear, fast, and always in your control.
+        </p>
+      </div>
+  </section>
+
+  <div class="container section-tight">
+
+    <!-- 3×2 product feature cards -->
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 32px;">
+      <span class="eyebrow" style="margin: 0 auto 16px; display: table;">Product features</span>
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px;">Built for everyday money movement</h2>
+      <p style="margin: 0;">Six essentials that cover sending, spending, saving, and staying secure.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 64px;">
+      <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_transfers.webp" alt="Instant transfers" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; gap: 10px;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Instant transfers</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Send money in seconds — peer transfers and bank payouts with live status until funds land.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.1s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_cards.webp" alt="Virtual and physical cards" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; gap: 10px;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Virtual &amp; physical cards</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Issue a virtual card instantly or order a physical card — freeze, limit, and replace anytime.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.2s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_savings.webp" alt="High-yield savings vaults" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; gap: 10px;">
+          <h3 style="font-size: 1.15rem; margin: 0;">High-yield savings vaults</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Park surplus balance in vaults with clear APY and optional round-ups on every purchase.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_bills.webp" alt="Bill pay and vendors" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; gap: 10px;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Bill pay &amp; vendors</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Pay utilities, contractors, and recurring vendors from one wallet — schedule or settle instantly.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-down" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.1s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_analytics.webp" alt="Spend analytics" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; gap: 10px;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Spend analytics</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Auto-categorized charts show where money goes so you can set limits and stay on budget.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.2s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_currency.webp" alt="Multi-currency pockets" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; gap: 10px;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Multi-currency pockets</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Hold and convert balances at transparent mid-market rates without hidden markups.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Remittances -->
+    <div class="grid grid-2" style="align-items: center; gap: 48px; margin-top: 64px; margin-bottom: 64px; border-top: 1px solid var(--border); padding-top: 64px;">
+      <div style="order: 2;">
+        <span class="eyebrow" style="margin-bottom: 16px;">Borderless Money</span>
+        <h2 style="font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 14px;">Global remittances at local speed</h2>
+        <p style="color: var(--text); line-height: 1.65;">Send money across 180+ countries with transparent, mid-market exchange rates and zero hidden markup fees. Our optimized routing engine ensures 80% of cross-border transfers settle within minutes.</p>
+        <p style="margin-bottom: 0; line-height: 1.65;">Your family gets more of what you send, exactly when they need it.</p>
+      </div>
+      <div style="order: 1;">
+        <img src="assets/feat_new_remittance.webp" alt="Global Remittance" style="width: 100%; height: 340px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);" />
+      </div>
+    </div>
+
+
+    <!-- 3×1 security / control row -->
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 32px;">
+      <span class="eyebrow" style="margin: 0 auto 16px; display: table;">Controls &amp; trust</span>
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px;">Stay secure without slowing down</h2>
+      <p style="margin: 0;">Protection and spend controls built into every session.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 56px;">
+      <div class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_security.webp" alt="Bank-grade security" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Bank-grade security</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Two-factor authentication, encrypted sessions, and biometric locks on every login and transfer.</p>
+        </div>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_controls.webp" alt="Custom spending controls" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Custom spending controls</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Set limits, freeze cards instantly, and get alerts the moment something looks off.</p>
+        </div>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_history.webp" alt="Full spending history" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Full spending history</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Every transaction categorized automatically so you can audit bills, shopping, and transfers anytime.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 text-only features -->
+    <div style="margin-bottom: 64px; border-top: 1px solid var(--border); padding-top: 64px;">
+      <div style="text-align: center; max-width: 560px; margin: 0 auto 32px;">
+        <span class="eyebrow" style="margin: 0 auto 16px; display: table;">More Capabilities</span>
+        <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px;">Everything else you need</h2>
+        <p style="margin: 0;">Powerful tools designed to make financial management effortless.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card feature-card reveal reveal-left" style="text-align: left;">
+          <div class="icon-badge" id="feat-icon-bolt"></div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Instant Settlements</h3>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-muted);">Incoming payments clear immediately, eliminating the standard 3-day waiting period.</p>
+        </div>
+        <div class="card feature-card reveal reveal-up" style="text-align: left; transition-delay: 0.1s;">
+          <div class="icon-badge" id="feat-icon-shield"></div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Fraud Protection</h3>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-muted);">Zero-liability coverage on unauthorized transactions ensures your money is always safe.</p>
+        </div>
+        <div class="card feature-card reveal reveal-right" style="text-align: left; transition-delay: 0.2s;">
+          <div class="icon-badge" id="feat-icon-history"></div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Automated Reports</h3>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-muted);">Schedule and export CSV or PDF statements automatically for tax season.</p>
+        </div>
+        <div class="card feature-card reveal reveal-left" style="text-align: left;">
+          <div class="icon-badge" id="feat-icon-card"></div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Unlimited Virtual Cards</h3>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-muted);">Generate unique card numbers for specific subscriptions to prevent overcharging.</p>
+        </div>
+        <div class="card feature-card reveal reveal-down" style="text-align: left; transition-delay: 0.1s;">
+          <div class="icon-badge" id="feat-icon-globe"></div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Borderless Spending</h3>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-muted);">Travel anywhere without worrying about foreign transaction fees or bad rates.</p>
+        </div>
+        <div class="card feature-card reveal reveal-right" style="text-align: left; transition-delay: 0.2s;">
+          <div class="icon-badge" id="feat-icon-settings"></div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Developer API</h3>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-muted);">Build custom financial workflows and integrate directly with your accounting software.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; background: linear-gradient(135deg, var(--surface), var(--surface-2));">
+      <div>
+        <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Ready to try Digital Wallet Frontend?</h2>
+        <p style="margin: 0;">Open a wallet in under a minute — free to start, built for everyday payments.</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="404.html" class="btn btn-primary">Create free account</a>
+        <a href="404.html" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script>
+  renderNav("features");
+  renderFooter();
+  document.getElementById("feat-icon-bolt").innerHTML = Icons.bolt;
+  document.getElementById("feat-icon-shield").innerHTML = Icons.shield;
+  document.getElementById("feat-icon-history").innerHTML = Icons.history;
+  document.getElementById("feat-icon-card").innerHTML = Icons.card;
+  document.getElementById("feat-icon-globe").innerHTML = Icons.globe;
+  document.getElementById("feat-icon-settings").innerHTML = Icons.settings;
+</script>
+</body>
+</html>
+

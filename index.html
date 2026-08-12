@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stackly — One wallet for every payment</title>
+<meta name="description" content="Stackly is a digital wallet for sending money, paying bills, and tracking spending in one place." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+<div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
+  <img class="page-loader__logo" src="assets/logo.webp" alt="Stackly" />
+  <svg class="page-loader__spinner" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="page-loader__track" cx="24" cy="24" r="20" />
+    <circle class="page-loader__progress" cx="24" cy="24" r="20" />
+  </svg>
+  <p class="page-loader__text">Loading</p>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<main>
+  <section class="hero" style="position: relative; overflow: hidden; padding: 100px 16px; background: rgba(3, 7, 18, 0.45); display: flex; flex-direction: column; align-items: center; border-bottom: 1px solid var(--border);">
+    <!-- Video Background -->
+    <video autoplay loop muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none;">
+      <source src="assets/hero_bg.mp4" type="video/mp4" />
+    </video>
+    <!-- Dark overlay to ensure text legibility -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.4) 100%); z-index: -1; pointer-events: none;"></div>
+
+    <div class="container" style="max-width: 1280px; width: 100%; padding: 0 32px; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+      <div class="hero-copy reveal reveal-left" style="max-width: 820px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+        <span class="eyebrow">Digital wallet, reimagined</span>
+        <h1 style="max-width: 18ch; text-align: left;">One wallet for every card, transfer, and bill.</h1>
+        <p class="lead" style="max-width: 48ch; margin: 0 0 1em 0; text-align: left;">Stackly brings your spending, saving, and sending into a single balance — with real-time tracking and instant transfers, wherever you are.</p>
+        <div class="hero-cta" style="justify-content: flex-start; width: 100%;">
+          <a href="404.html" class="btn btn-primary">Create free account</a>
+          <a href="404.html" class="btn btn-ghost">Log in</a>
+        </div>
+
+        <!-- Divider Line -->
+        <hr style="width: 100%; border: 0; border-top: 1px solid var(--border-strong); margin: 32px 0 24px 0;" />
+
+        <!-- 3*1 Grid Stats -->
+        <div class="hero-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; width: 100%; text-align: left;">
+          <div class="hero-stat-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px;">
+            <div class="num" style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent); font-weight: bold;">2.4M+</div>
+            <div class="label" style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px;">Wallets created</div>
+          </div>
+          <div class="hero-stat-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px;">
+            <div class="num" style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-2); font-weight: bold;">180+</div>
+            <div class="label" style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px;">Countries supported</div>
+          </div>
+          <div class="hero-stat-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px;">
+            <div class="num" style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent); font-weight: bold;">99.98%</div>
+            <div class="label" style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px;">Uptime last year</div>
+          </div>
+          <div class="hero-stat-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px;">
+            <div class="num" style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-2); font-weight: bold;">$12B+</div>
+            <div class="label" style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px;">Annual volume</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="border-bottom: 1px solid var(--border); background: var(--bg-soft);">
+    <div class="container">
+      <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">Digital Accounts</span>
+      <h2 style="max-width: 24ch; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 32px; text-align: center; margin-left: auto; margin-right: auto;">Open a Stackly digital account and pay seamlessly.</h2>
+      
+      <!-- 3*1 Account Types Grid -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%;">
+        
+        <!-- Account 1 -->
+        <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/acc_savings.webp" alt="High-Yield Savings Account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">High-Yield Savings</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Earn up to 7.5% per annum on your deposits. Zero minimum balance required, zero fees, and instant payouts whenever you pay digitally.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Open Savings Account</a>
+          </div>
+        </div>
+
+        <!-- Account 2 -->
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.1s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/acc_salary.webp" alt="Smart Salary Account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Smart Salary Account</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Get early salary access up to 2 days early. No-cost overdraft protection, premium metal cards, and automated monthly investment options.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Open Salary Account</a>
+          </div>
+        </div>
+
+        <!-- Account 3 -->
+        <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.2s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/acc_business.webp" alt="Business Current Account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Business Current Account</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Settle digital transactions, integrate vendor billing APIs, and manage team spending with corporate debit cards and instant reconciliations.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Open Business Account</a>
+          </div>
+        </div>
+
+        <!-- Account 4 -->
+        <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/acc_wealth.webp" alt="Wealth Management Account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Wealth Management</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Access premium investment portfolios, zero-commission trading, and dedicated financial advisory services all from your digital wallet.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Open Wealth Account</a>
+          </div>
+        </div>
+
+        <!-- Account 5 -->
+        <div class="card reveal reveal-down" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.1s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/acc_joint.webp" alt="Joint Account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Shared Joint Account</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Manage household expenses seamlessly. Issue two premium cards linked to a single balance with transparent shared tracking.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Open Joint Account</a>
+          </div>
+        </div>
+
+        <!-- Account 6 -->
+        <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.2s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/acc_student.webp" alt="Student Account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Student & Teen Account</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Empower the next generation with a zero-fee account. Includes built-in budgeting tools, parental oversight, and exclusive student discounts.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Open Student Account</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <span class="eyebrow" style="margin: 0 auto 12px; display: table;">Getting Started</span>
+      <h2 style="max-width: 24ch; font-size: clamp(1.6rem, 3vw, 2.1rem); text-align: center; margin-left: auto; margin-right: auto;">Start spending in minutes.</h2>
+      
+      <div class="grid grid-3 getting-started-grid" style="margin-top: 48px;">
+        <div class="reveal reveal-left" style="text-align: center;">
+          <img src="assets/start_signup_3d.webp" alt="Quick Sign-Up 3D" style="width: 100%; aspect-ratio: 1; border-radius: var(--radius-lg); object-fit: cover; margin-bottom: 20px; border: 1px solid var(--border); background: #0b1220;" />
+          <h3 style="font-size: 1.2rem;">1. Quick Sign-Up</h3>
+          <p style="font-size: 0.9rem;">Register in under 2 minutes. We just need a few details to verify your identity.</p>
+        </div>
+        <div class="reveal reveal-down" style="text-align: center; transition-delay: 0.1s;">
+          <img src="assets/start_fund_3d.webp" alt="Fund Your Wallet 3D" style="width: 100%; aspect-ratio: 1; border-radius: var(--radius-lg); object-fit: cover; margin-bottom: 20px; border: 1px solid var(--border); background: #0b1220;" />
+          <h3 style="font-size: 1.2rem;">2. Fund Your Wallet</h3>
+          <p style="font-size: 0.9rem;">Link a bank account or card to load funds instantly with zero deposit fees.</p>
+        </div>
+        <div class="reveal reveal-right" style="text-align: center; transition-delay: 0.2s;">
+          <img src="assets/start_pay_3d.webp" alt="Start Transacting 3D" style="width: 100%; aspect-ratio: 1; border-radius: var(--radius-lg); object-fit: cover; margin-bottom: 20px; border: 1px solid var(--border); background: #0b1220;" />
+          <h3 style="font-size: 1.2rem;">3. Start Transacting</h3>
+          <p style="font-size: 0.9rem;">Use your virtual card immediately or tap your phone at any contactless terminal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="features">
+    <div class="container">
+      <span class="eyebrow" style="margin: 0 auto 12px; display: table;">Features</span>
+      <h2 style="max-width: 20ch; font-size: clamp(1.6rem, 3vw, 2.1rem); text-align: center; margin-left: auto; margin-right: auto;">Everything your money needs, none of the clutter.</h2>
+      <div class="grid grid-3" style="margin-top: 32px;">
+        <div class="card feature-card reveal reveal-left">
+          <div class="icon-badge" id="icon-bolt"></div>
+          <h3>Instant transfers</h3>
+          <p>Send money to anyone in seconds — no waiting on bank processing windows.</p>
+        </div>
+        <div class="card feature-card reveal reveal-up" style="transition-delay: 0.1s;">
+          <div class="icon-badge" id="icon-shield"></div>
+          <h3>Bank-grade security</h3>
+          <p>Two-factor authentication and end-to-end encryption protect every transaction.</p>
+        </div>
+        <div class="card feature-card reveal reveal-right" style="transition-delay: 0.2s;">
+          <div class="icon-badge" id="icon-history"></div>
+          <h3>Full spending history</h3>
+          <p>Every transaction, categorized automatically, so you always know where money went.</p>
+        </div>
+        <div class="card feature-card reveal reveal-left">
+          <div class="icon-badge" id="icon-card"></div>
+          <h3>Virtual & physical cards</h3>
+          <p>Spin up a virtual card in seconds, or order a physical one for everyday spending.</p>
+        </div>
+        <div class="card feature-card reveal reveal-down" style="transition-delay: 0.1s;">
+          <div class="icon-badge" id="icon-globe"></div>
+          <h3>Multi-currency balances</h3>
+          <p>Hold and convert between currencies at transparent, real-time rates.</p>
+        </div>
+        <div class="card feature-card reveal reveal-right" style="transition-delay: 0.2s;">
+          <div class="icon-badge" id="icon-settings"></div>
+          <h3>Custom spending controls</h3>
+          <p>Set limits, freeze cards instantly, and get alerts the moment something looks off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-soft);">
+    <div class="container">
+      <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">Stackly Cards</span>
+      <h2 style="max-width: 24ch; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 32px; text-align: center; margin-left: auto; margin-right: auto;">Choose the card that fits your journey.</h2>
+      
+      <!-- 3*1 Card Layout Grid -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%;">
+        
+        <!-- Card Type 1 -->
+        <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/card_rupay_3d.webp" alt="RuPay Platinum Card 3D" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">RuPay Platinum Card</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Specially optimized for local Indian merchant payments, utility bills, and zero transaction fees across local retail networks.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Order RuPay Card</a>
+          </div>
+        </div>
+
+        <!-- Card Type 2 -->
+        <div class="card reveal reveal-down" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.1s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/card_visa_3d.webp" alt="International Visa Debit 3D" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">International Visa Debit</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Spend anywhere in 180+ countries. Get automatic conversions at direct mid-market rates and fee-free global ATM withdrawals.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Order Visa Card</a>
+          </div>
+        </div>
+
+        <!-- Card Type 3 -->
+        <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.2s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/card_mastercard_3d.webp" alt="World Mastercard Metal 3D" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">World Mastercard Metal</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Crafted from solid laser-etched black stainless steel. Comes with premium concierge access, airport lounges, and higher limits.</p>
+            </div>
+            <a href="404.html" class="btn btn-primary" style="align-self: stretch; text-align: center; font-size: 0.85rem;">Order Metal Card</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-soft);">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: 48px;">
+        <div>
+          <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25);">Digital Wallet Platform</span>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--text); margin-bottom: 16px;">The unified engine for your cards, balances, and global transfers.</h2>
+          <p>Stackly is built to unify your financial assets. Store local and foreign currency balances in secure pockets, issue virtual credit cards instantly for secure web purchases, and manage utility payments without leaving the application.</p>
+          <p>We combine bank-grade security infrastructures with intuitive real-time spend dashboards, giving you complete clarity over where your money comes from and where it goes.</p>
+        </div>
+        <div>
+          <img src="assets/about_new_mission.webp" alt="Stackly Digital Wallet Dashboard Platform" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spacer -->
+
+  <section class="section-tight" id="faq">
+    <div class="container" style="max-width: 800px;">
+      <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">FAQ</span>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 32px; text-align: center;">Frequently Asked Questions</h2>
+      
+      <div style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+        
+        <!-- FAQ Item 1 -->
+        <details style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 24px; cursor: pointer; transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <summary style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.05rem; list-style: none; outline: none;">
+            <span>Is my money safe with Stackly?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent); transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <p style="margin-top: 14px; margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; cursor: default;">
+            Absolutely. Stackly implements multi-layered cryptographic safeguards, biometric security checks, and hardware-backed key vaults. Your deposits are held securely with fully regulated institutional banks, meaning your balance is protected and backed at all times.
+          </p>
+        </details>
+
+        <!-- FAQ Item 2 -->
+        <details style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 24px; cursor: pointer; transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='var(--accent-2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <summary style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.05rem; list-style: none; outline: none;">
+            <span>Are there any monthly or hidden fees?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-2); transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <p style="margin-top: 14px; margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; cursor: default;">
+            No. Stackly stands for absolute clarity. Opening a digital wallet and issuing virtual cards is completely free. We do not charge monthly maintenance fees, account minimum penalties, or sneaky service markups.
+          </p>
+        </details>
+
+        <!-- FAQ Item 3 -->
+        <details style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 24px; cursor: pointer; transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <summary style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.05rem; list-style: none; outline: none;">
+            <span>How do cross-border money transfers work?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent); transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <p style="margin-top: 14px; margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; cursor: default;">
+            You can hold and exchange money in 180+ countries instantly. Cross-border remittances are executed at transparent mid-market exchange rates without hidden fees, arriving in bank accounts within seconds.
+          </p>
+        </details>
+
+        <!-- FAQ Item 4 -->
+        <details style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 24px; cursor: pointer; transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='var(--accent-2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <summary style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.05rem; list-style: none; outline: none;">
+            <span>How can I order a physical card?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-2); transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <p style="margin-top: 14px; margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; cursor: default;">
+            You can request a physical card (RuPay, Visa, or Mastercard Metal) directly from your dashboard's card tab. Fill in your delivery details, verify with biometric face ID, and your card will ship to your home.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-soft);">
+    <div class="container">
+      <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">Gallery</span>
+      <h2 style="max-width: 24ch; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 32px; text-align: center; margin-left: auto; margin-right: auto;">Explore the Stackly ecosystem.</h2>
+      
+      <!-- 3*2 Grid Image Gallery with Content & Buttons -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%;">
+        
+        <!-- Card 1 -->
+        <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/gal_new_pay.webp" alt="Contactless Payments" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Tap & Go Payments</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Link your physical cards with your digital balance instantly for swift, contactless merchant payments anywhere.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Learn more</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.1s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/gal_new_analytics.webp" alt="Real-time Analytics" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Vibrant Spend Tracking</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Gain full control of your budgets with automatically categorized charts that track your utility bills and coffee spends.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Open Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.2s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/gal_new_currency.webp" alt="Global Card Swap" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Multi-Currency Wallet</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Convert, store, and transfer funds globally in 180+ supported countries using transparent mid-market exchange rates.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Explore Currencies</a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/gal_new_savings.webp" alt="Smart Savings Pockets" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Interactive Goal Savings</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Configure automatic roundups that stash away small change every time you pay, creating effortless funds for your next milestone.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Start Saving</a>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card reveal reveal-down" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.1s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/gal_new_security.webp" alt="Security Locks" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Secure Biometrics</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Lock down your assets with instant toggle switches, single-tap card freezes, and bank-grade encryption protocols.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Security Specs</a>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.2s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/contact_hero.webp" alt="Instant Support Desk" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">24/7 Priority Support</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Connect with our professional support engineers instantly to solve complex payment issues with zero delays.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Contact Support</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-soft); border-top: 1px solid var(--border);">
+    <div class="container">
+      <span class="eyebrow" style="margin: 0 auto 12px; display: table; background: rgba(245, 166, 35, 0.14); color: #f5a623; border-color: rgba(245, 166, 35, 0.25);">Wall of Love</span>
+      <h2 style="max-width: 24ch; font-size: clamp(1.6rem, 3vw, 2.1rem); text-align: center; margin-left: auto; margin-right: auto; margin-bottom: 48px;">Loved by 1 million+ global users.</h2>
+      
+      <div class="grid grid-3">
+        <div class="card reveal reveal-left" style="padding: 32px;">
+          <div style="display: flex; gap: 4px; color: #f5a623; margin-bottom: 16px;">
+            ★★★★★
+          </div>
+          <p style="font-size: 1rem; color: var(--text); font-style: italic; margin-bottom: 24px;">"Stackly completely changed how I manage my freelance income. The virtual cards make expense tracking a breeze!"</p>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img src="assets/rohan.webp" alt="Rohan" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-strong);" />
+            <div>
+              <h4 style="margin: 0; font-size: 0.95rem;">Rohan Patel</h4>
+              <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Freelance Designer</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal reveal-up" style="padding: 32px; transition-delay: 0.1s;">
+          <div style="display: flex; gap: 4px; color: #f5a623; margin-bottom: 16px;">
+            ★★★★★
+          </div>
+          <p style="font-size: 1rem; color: var(--text); font-style: italic; margin-bottom: 24px;">"The zero-fee international transfers are a lifesaver. I use Stackly to send money back home every month instantly."</p>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img src="assets/aditi.webp" alt="Aditi" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-strong);" />
+            <div>
+              <h4 style="margin: 0; font-size: 0.95rem;">Aditi Sharma</h4>
+              <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Software Engineer</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal reveal-right" style="padding: 32px; transition-delay: 0.2s;">
+          <div style="display: flex; gap: 4px; color: #f5a623; margin-bottom: 16px;">
+            ★★★★★
+          </div>
+          <p style="font-size: 1rem; color: var(--text); font-style: italic; margin-bottom: 24px;">"As a small business owner, the API integrations and corporate cards have saved my accounting team countless hours."</p>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img src="assets/team_priya.webp" alt="Priya" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-strong);" />
+            <div>
+              <h4 style="margin: 0; font-size: 0.95rem;">Priya Iyer</h4>
+              <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Startup Founder</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container reveal reveal-up">
+      <div style="background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; overflow: hidden; position: relative;">
+        <div style="position: absolute; top: -50%; left: -20%; width: 100%; height: 200%; background: conic-gradient(from 200deg, rgba(var(--accent-rgb), 0.1), transparent 40%, rgba(245,166,35,0.05), transparent 60%); filter: blur(40px); z-index: 0; pointer-events: none;"></div>
+        
+        <div style="position: relative; z-index: 1;">
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.5rem); margin-bottom: 16px; text-align: left !important; margin-left: 0 !important;">Take Stackly everywhere.</h2>
+          <p style="font-size: 1rem; margin-bottom: 32px; max-width: 40ch;">Download our award-winning mobile app to manage your money, freeze cards, and track expenses on the go.</p>
+          <div style="display: flex; gap: 16px;">
+            <a href="404.html" class="btn btn-primary">App Store</a>
+            <a href="404.html" class="btn btn-ghost">Google Play</a>
+          </div>
+        </div>
+        
+        <div style="position: relative; z-index: 1; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);">
+          <img src="assets/feat_new_controls.webp" alt="Mobile App" style="width: 100%; height: auto; object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script>
+  redirectIfAuthenticated();
+  renderNav("home");
+  renderFooter();
+  // Fill icon badges now that the Icons map is loaded.
+  document.getElementById("icon-bolt").innerHTML = Icons.bolt;
+  document.getElementById("icon-shield").innerHTML = Icons.shield;
+  document.getElementById("icon-history").innerHTML = Icons.history;
+  document.getElementById("icon-card").innerHTML = Icons.card;
+  document.getElementById("icon-globe").innerHTML = Icons.globe;
+  document.getElementById("icon-settings").innerHTML = Icons.settings;
+</script>
+</body>
+</html>

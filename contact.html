@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Ledgr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+<div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
+  <img class="page-loader__logo" src="assets/logo.webp" alt="Stackly" />
+  <svg class="page-loader__spinner" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="page-loader__track" cx="24" cy="24" r="20" />
+    <circle class="page-loader__progress" cx="24" cy="24" r="20" />
+  </svg>
+  <p class="page-loader__text">Loading</p>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<main>
+  <!-- Contact Hero Background Image Section -->
+  <section class="hero" style="position: relative; width: 100%; padding: 120px 24px 80px; background-image: url('assets/feat_new_remittance.webp'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid var(--border);">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 7, 18, 0.45) 0%, rgba(3, 7, 18, 0.88) 100%); z-index: 1;"></div><div class="container" style="position: relative; z-index: 2; max-width: 850px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">Contact Us</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #ffffff; margin-bottom: 20px; line-height: 1.2;">We're Here to Support You</h1>
+        <p style="font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 12px; line-height: 1.6; font-weight: 500;">
+          Reach out about your account, transactions, card issues, or API integration support.
+        </p>
+        <p style="font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); margin: 0; line-height: 1.6; font-weight: 500;">
+          Our customer support representative desk is online 24/7 to resolve inquiries within one business day.
+        </p>
+      </div>
+  </section>
+
+  <div class="container section-tight">
+
+    <div class="contact-grid">
+      <!-- Contact Information -->
+      <div>
+        <div class="card reveal reveal-left" style="margin-bottom: 22px; padding: 0; overflow: hidden;">
+          <img src="assets/about_new_mission.webp" alt="Support desk setup" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--border);" />
+          <div style="padding: 26px;">
+            <h3 style="font-size: 1.05rem; margin-bottom: 18px;">Contact information</h3>
+
+          <div class="contact-info-item">
+            <div class="icon-badge" id="icon-phone"></div>
+            <div>
+              <h4>Phone number</h4>
+              <p>+91 80 4712 9900</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="icon-badge" id="icon-mail"></div>
+            <div>
+              <h4>Email address</h4>
+              <p>Stackly@example.com</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item" style="margin-bottom: 0;">
+            <div class="icon-badge" id="icon-pin"></div>
+            <div>
+              <h4>Address</h4>
+              <p>MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, TN 636008</p>
+            </div>
+          </div>
+          </div>
+        </div>
+
+
+        <!-- Map / Location -->
+        <div class="map-embed">
+          <iframe
+            title="Stackly office location"
+            src="https://www.google.com/maps?q=MMR+Complex,+Chinna+Thirupathi,+Salem,+Tamil+Nadu+636008&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card reveal reveal-right">
+        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Send us a message</h3>
+        <p style="margin-bottom: 22px;">All fields are required.</p>
+
+        <div class="form-banner" id="contact-banner"></div>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="c-name">Name <span class="req">*</span></label>
+            <input type="text" id="c-name" name="name" placeholder="Your full name" required />
+            <div class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="c-email">Email <span class="req">*</span></label>
+            <input type="text" id="c-email" name="email" placeholder="you@example.com" required />
+            <div class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="c-inquiry">Inquiry Type <span class="req">*</span></label>
+            <select id="c-inquiry" name="inquiry" required style="width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.88rem; outline: none; margin-bottom: 2px;">
+              <option value="" disabled selected>Select Inquiry Type</option>
+              <option value="general">General Inquiry</option>
+              <option value="account">Account &amp; Cards</option>
+              <option value="transfers">Transfers &amp; Payouts</option>
+              <option value="technical">Technical Support / API</option>
+            </select>
+            <div class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="c-subject">Subject <span class="req">*</span></label>
+            <input type="text" id="c-subject" name="subject" placeholder="What's this about?" required />
+            <div class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="c-message">Message <span class="req">*</span></label>
+            <textarea id="c-message" name="message" class="field-textarea" placeholder="Tell us how we can help" required></textarea>
+            <div class="field-error"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <div style="margin-top: 56px; border-top: 1px solid var(--border); padding-top: 48px;">
+      <h2 style="font-size: clamp(1.4rem, 2.5vw, 1.8rem); margin-bottom: 24px; text-align: center;">Meet Our Support Team Leaders</h2>
+      <div class="grid grid-2" style="max-width: 800px; margin: 0 auto; gap: 32px;">
+        <div class="card reveal reveal-left" style="display: flex; gap: 20px; align-items: center; background: var(--surface-2);">
+          <img src="assets/aditi.webp" alt="Aditi Sharma" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);" />
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Aditi Sharma</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--accent);">Head of Customer Support</p>
+            <p style="margin: 4px 0 0; font-size: 0.82rem; color: var(--text-muted);">Overseeing instant resolution queues and account audits.</p>
+          </div>
+        </div>
+        <div class="card reveal reveal-right" style="display: flex; gap: 20px; align-items: center; background: var(--surface-2); transition-delay: 0.1s;">
+          <img src="assets/rohan_avatar_pro.webp" alt="Rohan Mehta" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-2);" />
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Rohan Mehta</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--accent-2);">Customer Success Specialist</p>
+            <p style="margin: 4px 0 0; font-size: 0.82rem; color: var(--text-muted);">Specializing in cross-border transfers and merchant integration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branch Offices -->
+    <div style="margin-top: 56px; border-top: 1px solid var(--border); padding-top: 48px; margin-bottom: 24px;">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto 36px;">
+        <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 12px; display: table;">Our Branches</span>
+        <h2 style="font-size: clamp(1.4rem, 2.5vw, 1.8rem); margin-bottom: 8px;">Visit our regional workspace offices</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Connect with our regional managers or schedule a visit to any of our support hubs.</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+        <!-- Bangalore -->
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--border);">
+          <div style="font-size: 1.5rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--success-bg); border-radius: var(--radius-sm); border: 1px solid rgba(var(--accent-rgb), 0.25);">📍</div>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Bengaluru</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; line-height: 1.4;">4th Floor, Prestige Tech Park, Outer Ring Rd, KA 560103</p>
+            <p style="font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 0;">+91 80 4712 9900</p>
+          </div>
+        </div>
+
+        <!-- Coimbatore -->
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--border); transition-delay: 0.1s;">
+          <div style="font-size: 1.5rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--success-bg); border-radius: var(--radius-sm); border: 1px solid rgba(var(--accent-rgb), 0.25);">📍</div>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Coimbatore</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; line-height: 1.4;">Avinashi Road, Near Hope College, Coimbatore, TN 641004</p>
+            <p style="font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 0;">+91 422 257 8800</p>
+          </div>
+        </div>
+
+        <!-- Pune -->
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--border); transition-delay: 0.2s;">
+          <div style="font-size: 1.5rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--success-bg); border-radius: var(--radius-sm); border: 1px solid rgba(var(--accent-rgb), 0.25);">📍</div>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Pune</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; line-height: 1.4;">Viman Nagar Corporate Park, Airport Rd, MH 411014</p>
+            <p style="font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 0;">+91 20 6718 1100</p>
+          </div>
+        </div>
+
+        <!-- Hyderabad -->
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--border); transition-delay: 0.3s;">
+          <div style="font-size: 1.5rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--success-bg); border-radius: var(--radius-sm); border: 1px solid rgba(var(--accent-rgb), 0.25);">📍</div>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Hyderabad</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; line-height: 1.4;">Mindspace IT Park, Hitec City, Hyderabad, TS 500081</p>
+            <p style="font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 0;">+91 40 4912 3300</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script src="js/validate.js"></script>
+<script>
+  renderNav("contact");
+  renderFooter();
+
+  document.getElementById("icon-phone").innerHTML = Icons.phone;
+  document.getElementById("icon-mail").innerHTML = Icons.mail;
+  document.getElementById("icon-pin").innerHTML = Icons.pin;
+
+  const nameInput = document.getElementById("c-name");
+  restrictToAlpha(nameInput);
+
+  const form = document.getElementById("contact-form");
+  attachFormValidation(
+    form,
+    {
+      name: (input) => Validators.name(input.value),
+      email: (input) => Validators.email(input.value),
+      inquiry: (input) => input.value ? null : "Please select an inquiry type.",
+      subject: (input) => Validators.subject(input.value),
+      message: (input) => Validators.message(input.value),
+    },
+    (form) => {
+      const banner = document.getElementById("contact-banner");
+      banner.textContent = "Thanks — your message has been sent. We'll reply within one business day.";
+      banner.className = "form-banner success show";
+      form.reset();
+    }
+  );
+</script>
+</body>
+</html>
+

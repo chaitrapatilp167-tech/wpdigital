@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How It Works — Digital Wallet Frontend</title>
+<meta name="description" content="Learn how Digital Wallet Frontend works: create an account, verify identity, fund your wallet, then send, spend, and save with confidence." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+<div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
+  <img class="page-loader__logo" src="assets/logo.webp" alt="Stackly" />
+  <svg class="page-loader__spinner" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="page-loader__track" cx="24" cy="24" r="20" />
+    <circle class="page-loader__progress" cx="24" cy="24" r="20" />
+  </svg>
+  <p class="page-loader__text">Loading</p>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<main>
+  <section class="hero" style="position: relative; width: 100%; padding: 120px 24px 80px; background-image: url('assets/how_it_works_bg.webp'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid var(--border);">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 7, 18, 0.45) 0%, rgba(3, 7, 18, 0.88) 100%); z-index: 1;"></div><div class="container" style="position: relative; z-index: 2; max-width: 850px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">How it works</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #ffffff; margin-bottom: 18px; line-height: 1.15;">From sign-up to first payment in four steps</h1>
+        <p style="font-size: 1.12rem; color: rgba(255, 255, 255, 0.9); margin: 0; line-height: 1.65; font-weight: 500;">
+          Digital Wallet Frontend removes onboarding friction. Create your account, verify once, fund your pockets, and start sending or spending — usually in under a minute.
+        </p>
+      </div>
+  </section>
+
+  <div class="container section-tight">
+
+    <!-- Timeline Chart -->
+    <div style="margin: 32px auto 80px; max-width: 700px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 48px;">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span class="eyebrow" style="margin: 0 auto 16px; display: table;">The Stackly Flow</span>
+        <h2 style="font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: 10px;">How it works, step-by-step</h2>
+      </div>
+
+      <div style="position: relative; margin-left: 20px;">
+        <!-- The vertical line -->
+        <div style="position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border-strong);"></div>
+        
+        <!-- Step 1 -->
+        <div class="reveal reveal-left" style="position: relative; margin-bottom: 48px; padding-left: 48px;">
+          <div style="position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); z-index: 2; box-shadow: 0 0 0 6px var(--surface);"></div>
+          <h3 style="font-size: 1.15rem; margin-top: 0; margin-bottom: 8px;">1. Create your profile</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Download the app or sign up on the web. We only need your basic details to get started.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal reveal-right" style="position: relative; margin-bottom: 48px; padding-left: 48px;">
+          <div style="position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); z-index: 2; box-shadow: 0 0 0 6px var(--surface);"></div>
+          <h3 style="font-size: 1.15rem; margin-top: 0; margin-bottom: 8px;">2. Quick verification check</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Scan a valid ID to complete KYC in under 60 seconds. Our automated systems approve 95% of users instantly.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal reveal-left" style="position: relative; margin-bottom: 48px; padding-left: 48px;">
+          <div style="position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); z-index: 2; box-shadow: 0 0 0 6px var(--surface);"></div>
+          <h3 style="font-size: 1.15rem; margin-top: 0; margin-bottom: 8px;">3. Link your funding source</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Connect your existing bank account or debit card via secure Plaid integration to load your initial balance.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="reveal reveal-right" style="position: relative; margin-bottom: 48px; padding-left: 48px;">
+          <div style="position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); z-index: 2; box-shadow: 0 0 0 6px var(--surface);"></div>
+          <h3 style="font-size: 1.15rem; margin-top: 0; margin-bottom: 8px;">4. Generate your cards</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Instantly issue virtual cards for online shopping or request a premium metal physical card.</p>
+        </div>
+        
+        <!-- Step 5 -->
+        <div class="reveal reveal-left" style="position: relative; padding-left: 48px;">
+          <div style="position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); z-index: 2; box-shadow: 0 0 0 6px var(--surface);"></div>
+          <h3 style="font-size: 1.15rem; margin-top: 0; margin-bottom: 8px;">5. Start transacting globally</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Tap to pay in-store, send peer-to-peer transfers, or split bills with absolute zero transaction fees.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3×1 onboarding steps (first three) -->
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 32px;">
+      <span class="eyebrow" style="margin: 0 auto 16px; display: table;">Onboarding</span>
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px;">Get started in clear steps</h2>
+      <p style="margin: 0;">No branches, no paperwork — from empty inbox to funded wallet.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 56px;">
+      <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_analytics.webp" alt="Create your account" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <div class="step-index" style="margin-bottom: 8px; font-weight: 700;">01 — Sign up</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Create your account</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Enter name, email, phone, and a strong password. You land on the dashboard right after submit.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.1s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_security.webp" alt="Verify your identity" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <div class="step-index" style="margin-bottom: 8px; font-weight: 700; color: var(--accent-2);">02 — Verify</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Verify your identity</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Complete a quick compliance check. Most approvals finish in under a minute and unlock full features.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.2s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_currency.webp" alt="Fund your pockets" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <div class="step-index" style="margin-bottom: 8px; font-weight: 700; color: var(--accent-2);">03 — Fund</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Fund your pockets</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Top up via bank or card, then split across spend, save, and multi-currency pockets as you like.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3×1 day-to-day -->
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 32px;">
+      <span class="eyebrow" style="margin: 0 auto 16px; display: table;">Day to day</span>
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px;">What you do after you are set up</h2>
+      <p style="margin: 0;">Once funded, Digital Wallet Frontend becomes your everyday money hub.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 56px;">
+      <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_transfers.webp" alt="Send money" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Send money</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Pay friends, family, or vendors. Wallet-to-wallet credits instantly; bank payouts show clear status.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.1s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_cards.webp" alt="Pay with cards" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Pay with cards</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Use a virtual card online or a physical card in stores. Freeze, set limits, or replace from Cards.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.2s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_savings.webp" alt="Track and save" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Track &amp; save</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Review categorized history, grow vault balances, and adjust budgets when spend trends shift.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3×1 safety / extras -->
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 32px;">
+      <span class="eyebrow" style="margin: 0 auto 16px; display: table;">Stay in control</span>
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px;">Safety tools when you need them</h2>
+      <p style="margin: 0;">Freeze, replace, and monitor without waiting on a call center.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 56px;">
+      <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_controls.webp" alt="Freeze a lost card" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Freeze a lost card</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Toggle Freeze in Cards — new payments block immediately. Unfreeze if you find it, or order a replacement.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.1s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_history.webp" alt="Live spend tracking" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Live spend tracking</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Analytics update as transactions clear so you always know where money went.</p>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; transition-delay: 0.2s;">
+        <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+          <img src="assets/feat_new_security.webp" alt="Secure sessions" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="padding: 20px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Secure sessions</h3>
+          <p style="font-size: 0.88rem; margin: 0; line-height: 1.5;">Encrypted logins and multi-factor checks protect every transfer and card action by default.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; background: linear-gradient(135deg, var(--surface), var(--surface-2));">
+      <div>
+        <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Ready to move your money forward?</h2>
+        <p style="margin: 0;">Create a free Digital Wallet Frontend account — no branches, no paperwork.</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="404.html" class="btn btn-primary">Create free account</a>
+        <a href="404.html" class="btn btn-ghost">Read FAQ</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script>
+  renderNav("how-it-works");
+  renderFooter();
+</script>
+</body>
+</html>
+

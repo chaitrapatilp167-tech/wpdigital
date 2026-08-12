@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Digital Wallet Frontend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dash-page is-loading">
+<div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
+  <img class="page-loader__logo" src="assets/logo.webp" alt="Stackly" />
+  <svg class="page-loader__spinner" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="page-loader__track" cx="24" cy="24" r="20" />
+    <circle class="page-loader__progress" cx="24" cy="24" r="20" />
+  </svg>
+  <p class="page-loader__text">Loading</p>
+</div>
+
+<main>
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+    <aside class="dash-sidebar" id="dash-sidebar"></aside>
+    <div class="dash-mobile-bar" id="dash-mobile-bar"></div>
+    <div class="dash-main" id="dash-main"></div>
+  </div>
+</main>
+
+<div class="info-drawer-backdrop" id="info-drawer-backdrop"></div>
+<aside class="info-drawer" id="info-drawer">
+  <div class="info-drawer-head">
+    <h3 id="info-drawer-title">Details</h3>
+    <button type="button" class="info-drawer-close" id="info-drawer-close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="info-drawer-body" id="info-drawer-body">
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+<script>
+  requireAuth();
+
+  const user = Auth.currentUser();
+  const role = (user && user.role) || "personal";
+  const firstName = user ? escapeHtml(user.name.split(" ")[0]) : "there";
+  const fullName = user ? escapeHtml(user.name) : "User";
+  const email = user ? escapeHtml(user.email) : "";
+
+  const hour = new Date().getHours();
+  let timeOfDay = "evening";
+  if (hour < 12) timeOfDay = "morning";
+  else if (hour < 18) timeOfDay = "afternoon";
+
+  const ROLE_META = {
+    personal: { label: "Client", tone: "cyan", greeting: "Your wallet at a glance", search: "Search transactions, cards, bills...", kind: "client" },
+    business: { label: "Client · Business", tone: "mint", greeting: "Business cash & payouts", search: "Search payouts, invoices, cards...", kind: "client" },
+    admin: { label: "Admin", tone: "amber", greeting: "Platform operations", search: "Search users, disputes, alerts...", kind: "admin" },
+  };
+
+  const DASH = {
+    personal: {
+      coverImage: "assets/feat_new_transfers.webp",
+      nav: [
+        { id: "overview", label: "Overview", icon: "grid" },
+        { id: "send", label: "Send", icon: "send" },
+        { id: "cards", label: "Cards", icon: "card" },
+        { id: "history", label: "Activity", icon: "history" },
+        { id: "settings", label: "Settings", icon: "settings" },
+      ],
+      balanceLabel: "Available balance",
+      balance: "₹1,24,560.42",
+      kpis: [
+        { label: "Money in", value: "₹68,200", note: "+12.4% this month", tone: "up" },
+        { label: "Money out", value: "₹41,930", note: "−3.1% this month", tone: "down" },
+        { label: "Savings pocket", value: "₹32,100", note: "Auto-save on", tone: "up" },
+      ],
+      cards: [
+        { title: "Virtual Visa", meta: "•••• 4471", status: "Active", statusTone: "ok", img: "assets/feat_new_cards.webp", holder: "Jordan Rivera", exp: "12/28" },
+        { title: "RuPay Debit", meta: "•••• 8820", status: "Active", statusTone: "ok", img: "assets/feat_new_currency.webp", holder: "Alex Chen", exp: "04/27" },
+        { title: "Pending requests", meta: "2 open", status: "Awaiting", statusTone: "warn", img: "assets/feat_new_bills.webp", holder: "Review needed", exp: "--/--" },
+      ],
+      insights: [
+        { img: "assets/feat_new_savings.webp", title: "Earn 5% Cashback", desc: "On all dining and grocery spends this weekend.", action: "Activate" },
+        { img: "assets/feat_new_analytics.webp", title: "Monthly Report", desc: "Your spending is down 12% compared to last month.", action: "View Report" }
+      ],
+      quick: [
+        { label: "Send money", icon: "send" },
+        { label: "Add funds", icon: "wallet" },
+        { label: "Request", icon: "phone" },
+      ],
+      tableTitle: "Recent activity",
+      txs: [
+        { name: "Amazon", cat: "Shopping", icon: "shopping", date: "Aug 9", status: "Completed", amount: -2499 },
+        { name: "Salary — Northwind", cat: "Income", icon: "wallet", date: "Aug 5", status: "Completed", amount: 68200 },
+        { name: "Blue Bottle Coffee", cat: "Food", icon: "coffee", date: "Aug 4", status: "Completed", amount: -320 },
+        { name: "Netflix", cat: "Media", icon: "film", date: "Aug 2", status: "Pending", amount: -649 },
+        { name: "Transfer to R. Shah", cat: "Transfer", icon: "send", date: "Jul 30", status: "Completed", amount: -5000 },
+      ],
+    },
+    business: {
+      coverImage: "assets/about_new_mission.webp",
+      nav: [
+        { id: "overview", label: "Overview", icon: "grid" },
+        { id: "send", label: "Payouts", icon: "send" },
+        { id: "cards", label: "Team cards", icon: "card" },
+        { id: "history", label: "Ledger", icon: "history" },
+        { id: "settings", label: "Settings", icon: "settings" },
+      ],
+      balanceLabel: "Operating balance",
+      balance: "₹18,42,900.00",
+      kpis: [
+        { label: "Settlements in", value: "₹9,85,400", note: "+8.2% this month", tone: "up" },
+        { label: "Vendor payouts", value: "₹6,21,150", note: "+4.6% this month", tone: "warn" },
+        { label: "Open invoices", value: "₹2,10,000", note: "7 unpaid", tone: "down" },
+      ],
+      cards: [
+        { title: "Marketing Spend", meta: "•••• 9102", status: "Active", statusTone: "ok", img: "assets/feat_new_remittance.webp", holder: "Marketing Dept", exp: "11/29" },
+        { title: "Engineering Cloud", meta: "•••• 3341", status: "Warning", statusTone: "warn", img: "assets/feat_new_history.webp", holder: "DevOps", exp: "05/27" },
+        { title: "Executive T&E", meta: "•••• 5050", status: "Active", statusTone: "ok", img: "assets/feat_new_controls.webp", holder: "S. Rao", exp: "01/30" },
+      ],
+      insights: [
+        { img: "assets/feat_new_security.webp", title: "Cashflow Projection", desc: "View forecasted runway based on current burn rate.", action: "View Chart" },
+        { img: "assets/feat_new_bills.webp", title: "Vendor Negotiations", desc: "Save up to 14% on AWS by committing to a 1YR plan.", action: "Review" }
+      ],
+      quick: [
+        { label: "New payout", icon: "send" },
+        { label: "Collect", icon: "wallet" },
+        { label: "Export", icon: "chart" },
+      ],
+      tableTitle: "Business ledger",
+      txs: [
+        { name: "Apex Logistics", cat: "Vendor payout", icon: "send", date: "Aug 9", status: "Completed", amount: -125000 },
+        { name: "Orbit Labs", cat: "Settlement", icon: "wallet", date: "Aug 8", status: "Completed", amount: 340000 },
+        { name: "Engineering payroll", cat: "Payroll", icon: "users", date: "Aug 5", status: "Completed", amount: -420000 },
+        { name: "AWS Cloud", cat: "Ops", icon: "globe", date: "Aug 3", status: "Pending", amount: -48200 },
+        { name: "Marketing card", cat: "Team spend", icon: "card", date: "Aug 1", status: "Completed", amount: -18950 },
+      ],
+    },
+    admin: {
+      coverImage: "assets/about_new_transfers.webp",
+      nav: [
+        { id: "overview", label: "Overview", icon: "grid" },
+        { id: "users", label: "Users", icon: "users" },
+        { id: "volume", label: "Volume", icon: "chart" },
+        { id: "disputes", label: "Disputes", icon: "alert" },
+        { id: "settings", label: "Settings", icon: "settings" },
+      ],
+      balanceLabel: "Platform float",
+      balance: "₹52.40 Cr",
+      kpis: [
+        { label: "Gross volume (30d)", value: "₹128.6 Cr", note: "+6.1% MoM", tone: "up" },
+        { label: "Active wallets", value: "2.41M", note: "+18.4k this week", tone: "up" },
+        { label: "Uptime", value: "99.98%", note: "Last 30 days", tone: "up" },
+      ],
+      cards: [
+        { title: "System Health", meta: "All OK", status: "Stable", statusTone: "ok", img: "assets/feat_new_security.webp", holder: "Network", exp: "Live" },
+        { title: "Fraud Alerts", meta: "14 High", status: "Action Req", statusTone: "bad", img: "assets/feat_new_controls.webp", holder: "Risk Team", exp: "Urgent" },
+        { title: "API Usage", meta: "94% Quota", status: "Warning", statusTone: "warn", img: "assets/feat_new_analytics.webp", holder: "Gateways", exp: "24h" },
+      ],
+      insights: [
+        { img: "assets/feat_new_remittance.webp", title: "Settlement Delay", desc: "RTGS queue is experiencing a lag due to upstream maintenance.", action: "View Status" },
+        { img: "assets/feat_new_cards.webp", title: "Compliance Audit", desc: "Q3 RBI compliance audit report is ready for final review.", action: "Open PDF" }
+      ],
+      quick: [
+        { label: "Approve KYC", icon: "shield" },
+        { label: "Alerts", icon: "alert" },
+        { label: "Reports", icon: "chart" },
+      ],
+      tableTitle: "Operations feed",
+      txs: [
+        { name: "Dispute #D-9021", cat: "Chargeback", icon: "alert", date: "Aug 10", status: "Pending", amount: -14999 },
+        { name: "KYC batch approved", cat: "Compliance", icon: "shield", date: "Aug 10", status: "Completed", amount: 0 },
+        { name: "PayNest onboarded", cat: "Partner", icon: "building", date: "Aug 9", status: "Completed", amount: 0 },
+        { name: "Velocity spike", cat: "Risk", icon: "bolt", date: "Aug 9", status: "Pending", amount: 0 },
+        { name: "Rail maintenance", cat: "Infra", icon: "settings", date: "Aug 8", status: "Completed", amount: 0 },
+      ],
+      users: [
+        { name: "Priya Nair", email: "priya.nair@mail.com", role: "Client", kyc: "Pending", status: "Review", tone: "warn" },
+        { name: "Orbit Labs", email: "billing@orbit.io", role: "Client · Business", kyc: "Verified", status: "Active", tone: "ok" },
+        { name: "Rahul Mehta", email: "rahul.m@mail.com", role: "Client", kyc: "Verified", status: "Active", tone: "ok" },
+        { name: "Nova Retail", email: "ops@novaretail.in", role: "Client · Business", kyc: "Failed", status: "Frozen", tone: "bad" },
+        { name: "Samira Khan", email: "samira.k@mail.com", role: "Client", kyc: "Pending", status: "Review", tone: "warn" },
+      ],
+      volume: [
+        { label: "UPI rails", value: "₹64.2 Cr", note: "49.9% of volume", tone: "up" },
+        { label: "Card acquiring", value: "₹38.8 Cr", note: "30.2% of volume", tone: "up" },
+        { label: "IMPS / NEFT", value: "₹25.6 Cr", note: "19.9% of volume", tone: "warn" },
+      ],
+      disputes: [
+        { id: "D-9021", user: "Priya Nair", reason: "Unauthorized card charge", amount: "₹14,999", age: "2h", status: "Pending", tone: "warn" },
+        { id: "D-9014", user: "Nova Retail", reason: "Duplicate settlement", amount: "₹82,400", age: "1d", status: "Escalated", tone: "bad" },
+        { id: "D-9008", user: "Rahul Mehta", reason: "Failed refund", amount: "₹2,150", age: "3d", status: "Resolved", tone: "ok" },
+        { id: "D-8999", user: "Orbit Labs", reason: "Chargeback — goods not received", amount: "₹41,000", age: "5d", status: "Pending", tone: "warn" },
+      ],
+    },
+  };
+
+  const data = DASH[role] || DASH.personal;
+  const meta = ROLE_META[role] || ROLE_META.personal;
+  const isAdmin = meta.kind === "admin";
+  const cardsTitle = role === "business" ? "Team Cards" : isAdmin ? "System Panels" : "Your Cards";
+  const activityPreviewTitle = isAdmin ? "Latest operations" : "Recent Activity";
+  const overviewSub = isAdmin
+    ? `Admin console · manage clients, volume, and disputes`
+    : `Here's a quick overview of your wallet today.`;
+
+  function money(n) {
+    if (!n) return "—";
+    const sign = n > 0 ? "+" : "−";
+    return sign + "₹" + Math.abs(n).toLocaleString("en-IN");
+  }
+
+  function statusClass(s) {
+    return s === "Completed" || s === "Active" || s === "Cleared" ? "ok" : s === "Pending" || s === "Awaiting" || s === "Watching" ? "warn" : "bad";
+  }
+
+  function renderSidebar() {
+    document.getElementById("dash-sidebar").innerHTML = `
+      <a href="index.html" class="dash-brand">
+        <img src="assets/logo.webp" alt="Digital Wallet Frontend" />
+      </a>
+        <div class="dash-profile">
+          <div class="dash-avatar">${escapeHtml(email.charAt(0).toUpperCase())}</div>
+          <div>
+            <div class="dash-role dash-role--${meta.tone}">${meta.label}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;" title="${email}">${email}</div>
+          </div>
+        </div>
+      <nav class="dash-nav">
+        ${data.nav.map((n, i) => `
+          <a href="#${n.id}" class="dash-nav-link ${i === 0 ? "active" : ""}" data-nav="${n.id}">
+            ${Icons[n.icon] || Icons.grid}<span>${n.label}</span>
+          </a>`).join("")}
+      </nav>
+      <div class="dash-sidebar-foot">
+        <a href="index.html" class="dash-nav-link">${Icons.home}<span>Back to Home</span></a>
+        <a href="login.html" class="dash-nav-link">${Icons.users}<span>Switch role</span></a>
+        <button type="button" class="dash-nav-link" id="sidebar-logout">${Icons.logout}<span>Log out</span></button>
+      </div>`;
+  }
+
+  function renderClientSendTab() {
+    return `
+      <div id="tab-send" class="tab-section" hidden>
+        <div class="dash-split">
+          <section class="dash-table-card reveal reveal-left">
+            <div class="dash-table-head"><h2>${role === "business" ? "New Payout" : "Quick Transfer"}</h2></div>
+            <div class="dash-form-pad">
+              <div class="field">
+                <label>Recipient</label>
+                <select class="dash-select">
+                  <option>Select a recent contact...</option>
+                  <option>Jordan Rivera</option>
+                  <option>Alex Chen</option>
+                  <option>Orbit Labs</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Amount</label>
+                <input type="text" class="dash-amount-input" placeholder="₹0.00" />
+              </div>
+              <div class="field">
+                <label>Note (optional)</label>
+                <input type="text" placeholder="What's this for?" />
+              </div>
+              <button type="button" class="btn btn-primary btn-block">${role === "business" ? "Review &amp; Pay" : "Review &amp; Send"}</button>
+            </div>
+          </section>
+          <section class="dash-table-card reveal reveal-right">
+            <div class="dash-table-head"><h2>Frequent Contacts</h2></div>
+            <div class="dash-form-pad dash-stack">
+              <div class="dash-contact">
+                <div class="dash-avatar dash-avatar--accent">J</div>
+                <div class="dash-contact-copy">
+                  <h4>Jordan Rivera</h4>
+                  <p>jordan.r@example.com</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm">Pay</button>
+              </div>
+              <div class="dash-contact">
+                <div class="dash-avatar dash-avatar--mint">A</div>
+                <div class="dash-contact-copy">
+                  <h4>Alex Chen</h4>
+                  <p>alex.chen@mail.com</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm">Pay</button>
+              </div>
+              <div class="dash-contact">
+                <div class="dash-avatar dash-avatar--amber">O</div>
+                <div class="dash-contact-copy">
+                  <h4>Orbit Labs</h4>
+                  <p>billing@orbit.io</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm">Pay</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  function renderAdminUsersTab() {
+    return `
+      <div id="tab-users" class="tab-section" hidden>
+        <section class="dash-table-card reveal reveal-up">
+          <div class="dash-table-head">
+            <h2>Client directory</h2>
+            <div class="dash-table-actions">
+              <button type="button" class="btn btn-muted btn-sm">Export</button>
+              <button type="button" class="btn btn-primary btn-sm">Invite client</button>
+            </div>
+          </div>
+          <div class="dash-filters">
+            <button type="button" class="btn btn-ghost btn-sm is-active">All clients</button>
+            <button type="button" class="btn btn-ghost btn-sm">KYC pending</button>
+            <button type="button" class="btn btn-ghost btn-sm">Frozen</button>
+            <button type="button" class="btn btn-ghost btn-sm">Business</button>
+          </div>
+          <div class="dash-table-wrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Role</th>
+                  <th>KYC</th>
+                  <th>Status</th>
+                  <th class="tx-amount-col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.users.map((u) => `
+                  <tr>
+                    <td>
+                      <div class="tx-merchant">
+                        <div class="tx-icon">${Icons.users}</div>
+                        <div>
+                          <div class="tx-name">${u.name}</div>
+                          <div class="tx-cat">${u.email}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="tx-date">${u.role}</td>
+                    <td>${u.kyc}</td>
+                    <td><span class="dash-pill dash-pill--${u.tone}">${u.status}</span></td>
+                    <td class="tx-actions"><button type="button" class="btn btn-ghost btn-sm">${u.status === "Review" ? "Approve" : "Manage"}</button></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderClientCardsTab() {
+    return `
+      <div id="tab-cards" class="tab-section" hidden>
+        <div class="dash-table-head dash-section-head">
+          <h2>${cardsTitle}</h2>
+          <button type="button" class="btn btn-primary btn-sm">Issue new card</button>
+        </div>
+        <div class="dash-cards-grid">
+          ${data.cards.map((c, i) => `
+          <article class="dash-card-visual reveal reveal-${i === 0 ? "left" : i === 1 ? "up" : "right"}" style="transition-delay: ${i * 0.1}s">
+            <img src="${c.img}" alt="" />
+            <div class="dash-card-visual-body">
+              <div class="dash-card-visual-top">
+                <h3>${c.title}</h3>
+                <span class="dash-pill dash-pill--${c.statusTone}">${c.status}</span>
+              </div>
+              <div>
+                <div class="dash-card-visual-meta">${c.meta}</div>
+                <div class="dash-card-visual-foot">
+                  <span>${c.holder}</span>
+                  <span>${c.exp}</span>
+                </div>
+              </div>
+            </div>
+          </article>`).join("")}
+        </div>
+        <div class="dash-table-head dash-section-head dash-section-gap">
+          <h2>Card Controls</h2>
+        </div>
+        <div class="dash-control-grid">
+          <button type="button" class="dash-control-card reveal reveal-left">
+            <img src="assets/feat_new_security.webp" alt="" />
+            <div>
+              <h4>Freeze Card</h4>
+              <p>Temporarily lock usage</p>
+            </div>
+          </button>
+          <button type="button" class="dash-control-card reveal reveal-up">
+            <img src="assets/feat_new_controls.webp" alt="" />
+            <div>
+              <h4>View PIN</h4>
+              <p>Requires authentication</p>
+            </div>
+          </button>
+          <button type="button" class="dash-control-card reveal reveal-right">
+            <img src="assets/feat_new_analytics.webp" alt="" />
+            <div>
+              <h4>Spending Limits</h4>
+              <p>Manage daily caps</p>
+            </div>
+          </button>
+        </div>
+        <section class="dash-table-card reveal reveal-up dash-section-gap" id="insights">
+          <div class="dash-table-head">
+            <h2>Insights &amp; Offers</h2>
+            <button type="button" class="btn btn-muted btn-sm">View all offers</button>
+          </div>
+          <div class="dash-insights-grid">
+            ${data.insights.map((ins, i) => `
+            <article class="dash-insight-card reveal reveal-${i === 0 ? "left" : "right"}" style="transition-delay: ${i * 0.1}s">
+              <img src="${ins.img}" alt="" />
+              <div class="dash-insight-body">
+                <div>
+                  <h4>${ins.title}</h4>
+                  <p>${ins.desc}</p>
+                </div>
+                <button type="button" class="btn ${i === 0 ? "btn-primary" : "btn-ghost"} btn-sm">${ins.action}</button>
+              </div>
+            </article>`).join("")}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderAdminVolumeTab() {
+    return `
+      <div id="tab-volume" class="tab-section" hidden>
+        <section class="dash-kpis">
+          ${data.volume.map((k, i) => `
+            <article class="dash-kpi reveal reveal-up" style="transition-delay: ${i * 0.1}s">
+              <div class="dash-kpi-label">${k.label}</div>
+              <div class="dash-kpi-value">${k.value}</div>
+              <div class="dash-kpi-note dash-kpi-note--${k.tone}">${k.note}</div>
+            </article>`).join("")}
+        </section>
+        <div class="dash-cards-grid dash-section-gap">
+          ${data.cards.map((c, i) => `
+          <article class="dash-card-visual reveal reveal-${i === 0 ? "left" : i === 1 ? "up" : "right"}" style="transition-delay: ${i * 0.1}s">
+            <img src="${c.img}" alt="" />
+            <div class="dash-card-visual-body">
+              <div class="dash-card-visual-top">
+                <h3>${c.title}</h3>
+                <span class="dash-pill dash-pill--${c.statusTone}">${c.status}</span>
+              </div>
+              <div>
+                <div class="dash-card-visual-meta">${c.meta}</div>
+                <div class="dash-card-visual-foot">
+                  <span>${c.holder}</span>
+                  <span>${c.exp}</span>
+                </div>
+              </div>
+            </div>
+          </article>`).join("")}
+        </div>
+        <section class="dash-table-card reveal reveal-up dash-section-gap">
+          <div class="dash-table-head">
+            <h2>Ops insights</h2>
+            <button type="button" class="btn btn-muted btn-sm">All reports</button>
+          </div>
+          <div class="dash-insights-grid">
+            ${data.insights.map((ins, i) => `
+            <article class="dash-insight-card reveal reveal-${i === 0 ? "left" : "right"}" style="transition-delay: ${i * 0.1}s">
+              <img src="${ins.img}" alt="" />
+              <div class="dash-insight-body">
+                <div>
+                  <h4>${ins.title}</h4>
+                  <p>${ins.desc}</p>
+                </div>
+                <button type="button" class="btn ${i === 0 ? "btn-primary" : "btn-ghost"} btn-sm">${ins.action}</button>
+              </div>
+            </article>`).join("")}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderClientHistoryTab() {
+    return `
+      <div id="tab-history" class="tab-section" hidden>
+        <section class="dash-table-card reveal reveal-up" id="history">
+          <div class="dash-table-head">
+            <h2>${data.tableTitle}</h2>
+            <div class="dash-table-actions">
+              <button type="button" class="btn btn-muted btn-sm">Download CSV</button>
+              <button type="button" class="btn btn-primary btn-sm">Filter</button>
+            </div>
+          </div>
+          <div class="dash-filters">
+            <button type="button" class="btn btn-ghost btn-sm is-active">All Time</button>
+            <button type="button" class="btn btn-ghost btn-sm">This Month</button>
+            <button type="button" class="btn btn-ghost btn-sm">Incoming</button>
+            <button type="button" class="btn btn-ghost btn-sm">Outgoing</button>
+          </div>
+          <div class="dash-table-wrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Details</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th class="tx-amount-col">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.txs.map((t) => `
+                  <tr>
+                    <td>
+                      <div class="tx-merchant">
+                        <div class="tx-icon">${Icons[t.icon] || Icons.card}</div>
+                        <div>
+                          <div class="tx-name">${t.name}</div>
+                          <div class="tx-cat">${t.cat}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="tx-date">${t.date}</td>
+                    <td><span class="dash-pill dash-pill--${statusClass(t.status)}">${t.status}</span></td>
+                    <td class="tx-amount ${t.amount > 0 ? "in" : t.amount < 0 ? "out" : ""}">${money(t.amount)}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderAdminDisputesTab() {
+    return `
+      <div id="tab-disputes" class="tab-section" hidden>
+        <section class="dash-table-card reveal reveal-up" id="history">
+          <div class="dash-table-head">
+            <h2>Dispute queue</h2>
+            <div class="dash-table-actions">
+              <button type="button" class="btn btn-muted btn-sm">Export</button>
+              <button type="button" class="btn btn-primary btn-sm">Assign agent</button>
+            </div>
+          </div>
+          <div class="dash-filters">
+            <button type="button" class="btn btn-ghost btn-sm is-active">Open</button>
+            <button type="button" class="btn btn-ghost btn-sm">Escalated</button>
+            <button type="button" class="btn btn-ghost btn-sm">Resolved</button>
+            <button type="button" class="btn btn-ghost btn-sm">All</button>
+          </div>
+          <div class="dash-table-wrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th>Client</th>
+                  <th>Age</th>
+                  <th>Status</th>
+                  <th class="tx-amount-col">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.disputes.map((d) => `
+                  <tr>
+                    <td>
+                      <div class="tx-merchant">
+                        <div class="tx-icon">${Icons.alert}</div>
+                        <div>
+                          <div class="tx-name">#${d.id}</div>
+                          <div class="tx-cat">${d.reason}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="tx-date">${d.user}</td>
+                    <td>${d.age}</td>
+                    <td><span class="dash-pill dash-pill--${d.tone}">${d.status}</span></td>
+                    <td class="tx-amount out">${d.amount}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderClientSettingsTab() {
+    return `
+      <div id="tab-settings" class="tab-section" hidden>
+        <section class="dash-settings reveal reveal-up" id="settings">
+          <div>
+            <h2>Client account</h2>
+            <p>${fullName} · ${email} · <span class="dash-role dash-role--${meta.tone}">${meta.label}</span></p>
+          </div>
+          <div class="dash-settings-actions">
+            <a href="login.html" class="btn btn-ghost btn-sm">Switch role</a>
+            <button type="button" class="btn btn-muted btn-sm" id="settings-logout-btn">Log out</button>
+          </div>
+        </section>
+        <div class="dash-split dash-section-gap">
+          <section class="dash-table-card reveal reveal-left">
+            <div class="dash-table-head"><h2>Profile Details</h2></div>
+            <div class="dash-form-pad">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" value="${fullName}" readonly class="is-readonly" />
+              </div>
+              <div class="field">
+                <label>Email Address</label>
+                <input type="email" value="${email}" readonly class="is-readonly" />
+              </div>
+              <div class="field">
+                <label>Phone Number</label>
+                <input type="text" value="+1 (555) 987-6543" readonly class="is-readonly" />
+              </div>
+              <button type="button" class="btn btn-muted btn-block">Request Profile Change</button>
+            </div>
+          </section>
+          <section class="dash-table-card reveal reveal-right">
+            <div class="dash-table-head"><h2>Security &amp; Preferences</h2></div>
+            <div class="dash-form-pad dash-stack">
+              <div class="dash-pref-row">
+                <div>
+                  <h4>Two-Factor Auth (2FA)</h4>
+                  <p>Use an authenticator app</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm">Enable</button>
+              </div>
+              <div class="dash-pref-row">
+                <div>
+                  <h4>Push Notifications</h4>
+                  <p>Alerts for transactions</p>
+                </div>
+                <button type="button" class="btn btn-muted btn-sm dash-pref-active">Active</button>
+              </div>
+              <div class="dash-pref-row">
+                <div>
+                  <h4>Spending Alerts</h4>
+                  <p>Notify on large payments</p>
+                </div>
+                <button type="button" class="btn btn-muted btn-sm">Manage</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  function renderAdminSettingsTab() {
+    return `
+      <div id="tab-settings" class="tab-section" hidden>
+        <section class="dash-settings reveal reveal-up" id="settings">
+          <div>
+            <h2>Admin controls</h2>
+            <p>${fullName} · ${email} · <span class="dash-role dash-role--${meta.tone}">${meta.label}</span></p>
+          </div>
+          <div class="dash-settings-actions">
+            <a href="login.html" class="btn btn-ghost btn-sm">Switch role</a>
+            <button type="button" class="btn btn-muted btn-sm" id="settings-logout-btn">Log out</button>
+          </div>
+        </section>
+        <div class="dash-split dash-section-gap">
+          <section class="dash-table-card reveal reveal-left">
+            <div class="dash-table-head"><h2>Platform access</h2></div>
+            <div class="dash-form-pad">
+              <div class="field">
+                <label>Admin Name</label>
+                <input type="text" value="${fullName}" readonly class="is-readonly" />
+              </div>
+              <div class="field">
+                <label>Work Email</label>
+                <input type="email" value="${email}" readonly class="is-readonly" />
+              </div>
+              <div class="field">
+                <label>Permission level</label>
+                <input type="text" value="Full platform admin" readonly class="is-readonly" />
+              </div>
+              <button type="button" class="btn btn-muted btn-block">Request elevated access</button>
+            </div>
+          </section>
+          <section class="dash-table-card reveal reveal-right">
+            <div class="dash-table-head"><h2>Ops preferences</h2></div>
+            <div class="dash-form-pad dash-stack">
+              <div class="dash-pref-row">
+                <div>
+                  <h4>Risk alerts</h4>
+                  <p>Fraud &amp; velocity spikes</p>
+                </div>
+                <button type="button" class="btn btn-muted btn-sm dash-pref-active">Active</button>
+              </div>
+              <div class="dash-pref-row">
+                <div>
+                  <h4>KYC queue emails</h4>
+                  <p>Daily digest of pending clients</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm">Enable</button>
+              </div>
+              <div class="dash-pref-row">
+                <div>
+                  <h4>API &amp; webhooks</h4>
+                  <p>Partner integrations</p>
+                </div>
+                <button type="button" class="btn btn-muted btn-sm">Manage</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  function renderMobileBar() {
+    const el = document.getElementById("dash-mobile-bar");
+    if (!el) return;
+    el.innerHTML = `
+      <a href="index.html" class="dash-brand dash-brand--mobile">
+        <img src="assets/logo.webp" alt="Stackly" />
+      </a>
+      <button type="button" class="nav-toggle" id="dash-menu-btn" aria-label="Open menu" aria-expanded="false">
+        ${Icons.menu}
+      </button>`;
+  }
+
+  function renderMain() {
+    document.getElementById("dash-main").innerHTML = `
+      <div class="dash-top-bar">
+        <div class="dash-greeting">
+          <h2>Good ${timeOfDay}, ${firstName}!</h2>
+          <p>${overviewSub}</p>
+        </div>
+        <label class="dash-search">
+          <span class="dash-search-icon" aria-hidden="true">${Icons.search}</span>
+          <input type="search" placeholder="${meta.search}" />
+        </label>
+      </div>
+
+      <div id="tab-overview" class="tab-section">
+        <div class="dash-cover">
+          <img src="${data.coverImage}" alt="Dashboard cover" />
+          <span class="dash-pill dash-pill--${meta.tone === "amber" ? "warn" : "ok"} dash-cover-badge">${isAdmin ? "Admin view" : "Client view"}</span>
+        </div>
+
+        <section class="dash-hero" id="overview">
+          <div class="dash-hero-copy">
+            <span class="dash-hero-label">${meta.greeting}</span>
+            <div class="dash-hero-amount">${data.balance}</div>
+            <p class="dash-hero-sub">${data.balanceLabel} · Welcome, ${firstName}</p>
+            <div class="dash-hero-actions">
+              ${data.quick.map((q, i) => `
+                <button type="button" class="btn ${i === 0 ? "btn-primary" : "btn-ghost"} btn-sm">
+                  ${Icons[q.icon] || ""}${q.label}
+                </button>`).join("")}
+            </div>
+          </div>
+          <div class="dash-hero-meta">
+            <div class="dash-hero-chip"><span>Role</span><strong>${meta.label}</strong></div>
+            <div class="dash-hero-chip"><span>Account</span><strong>${email}</strong></div>
+            <div class="dash-hero-chip"><span>Status</span><strong class="ok-text">${isAdmin ? "Ops access" : "Verified"}</strong></div>
+          </div>
+        </section>
+
+        <section class="dash-kpis">
+          ${data.kpis.map((k, i) => `
+            <article class="dash-kpi reveal reveal-up" style="transition-delay: ${i * 0.1}s">
+              <div class="dash-kpi-label">${k.label}</div>
+              <div class="dash-kpi-value">${k.value}</div>
+              <div class="dash-kpi-note dash-kpi-note--${k.tone}">${k.note}</div>
+            </article>`).join("")}
+        </section>
+
+        <section class="dash-table-card reveal reveal-up dash-section-gap">
+          <div class="dash-table-head">
+            <h2>${activityPreviewTitle}</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-jump="${isAdmin ? "disputes" : "history"}">${isAdmin ? "Open disputes" : "View full ledger"}</button>
+          </div>
+          <div class="dash-table-wrap">
+            <table class="tx-table tx-table--compact">
+              <tbody>
+                ${data.txs.slice(0, 3).map((t) => `
+                  <tr>
+                    <td>
+                      <div class="tx-merchant">
+                        <div class="tx-icon">${Icons[t.icon] || Icons.card}</div>
+                        <div>
+                          <div class="tx-name">${t.name}</div>
+                          <div class="tx-cat">${t.date} · ${t.cat}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="tx-amount ${t.amount > 0 ? "in" : t.amount < 0 ? "out" : ""}">${money(t.amount)}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      ${isAdmin ? renderAdminUsersTab() : renderClientSendTab()}
+      ${isAdmin ? renderAdminVolumeTab() : renderClientCardsTab()}
+      ${isAdmin ? renderAdminDisputesTab() : renderClientHistoryTab()}
+      ${isAdmin ? renderAdminSettingsTab() : renderClientSettingsTab()}`;
+  }
+
+  renderSidebar();
+  renderMobileBar();
+  renderMain();
+
+  const dashShell = document.getElementById("dash-shell");
+  const dashBackdrop = document.getElementById("dash-backdrop");
+  const dashMenuBtn = document.getElementById("dash-menu-btn");
+
+  function setDashMenuIcon(open) {
+    if (!dashMenuBtn) return;
+    dashMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    dashMenuBtn.innerHTML = open
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`
+      : Icons.menu;
+  }
+  function closeDashMenu() {
+    dashShell.classList.remove("sidebar-open");
+    document.body.classList.remove("nav-open");
+    if (dashBackdrop) dashBackdrop.setAttribute("aria-hidden", "true");
+    setDashMenuIcon(false);
+  }
+  function openDashMenu() {
+    dashShell.classList.add("sidebar-open");
+    document.body.classList.add("nav-open");
+    if (dashBackdrop) dashBackdrop.setAttribute("aria-hidden", "false");
+    setDashMenuIcon(true);
+  }
+  function toggleDashMenu() {
+    if (dashShell.classList.contains("sidebar-open")) closeDashMenu();
+    else openDashMenu();
+  }
+  if (dashMenuBtn) dashMenuBtn.addEventListener("click", toggleDashMenu);
+  if (dashBackdrop) dashBackdrop.addEventListener("click", closeDashMenu);
+
+  function doLogout() {
+    Auth.logout();
+    window.location.href = "login.html";
+  }
+  document.getElementById("sidebar-logout").addEventListener("click", doLogout);
+  const settingsLogout = document.getElementById("settings-logout-btn");
+  if (settingsLogout) settingsLogout.addEventListener("click", doLogout);
+
+  function showDashTab(tabId) {
+    if (!tabId) return;
+    document.querySelectorAll(".dash-nav-link[data-nav]").forEach((l) => {
+      l.classList.toggle("active", l.getAttribute("data-nav") === tabId);
+    });
+    document.querySelectorAll(".tab-section").forEach((sec) => {
+      sec.hidden = sec.id !== "tab-" + tabId;
+    });
+    const activeSec = document.getElementById("tab-" + tabId);
+    if (activeSec) activeSec.hidden = false;
+    closeDashMenu();
+    const main = document.getElementById("dash-main");
+    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".dash-nav-link[data-nav]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      showDashTab(link.getAttribute("data-nav"));
+    });
+  });
+
+  // Tab jump buttons now redirect to 404
+  document.querySelectorAll("[data-jump]").forEach((btn) => {
+    // btn.addEventListener("click", () => showDashTab(btn.getAttribute("data-jump")));
+  });
+
+  // Hero quick actions now redirect to 404
+  document.querySelectorAll(".dash-hero-actions .btn").forEach((btn, i) => {
+    // Original logic removed per user request
+  });
+
+  const infoDrawer = document.getElementById("info-drawer");
+  const infoBackdrop = document.getElementById("info-drawer-backdrop");
+  const infoCloseBtn = document.getElementById("info-drawer-close");
+  const infoTitle = document.getElementById("info-drawer-title");
+  const infoBody = document.getElementById("info-drawer-body");
+
+  function openInfoDrawer(title, contentHTML) {
+    infoTitle.textContent = title;
+    infoBody.innerHTML = contentHTML;
+    infoDrawer.classList.add("open");
+    infoBackdrop.classList.add("show");
+  }
+
+  function closeInfoDrawer() {
+    infoDrawer.classList.remove("open");
+    infoBackdrop.classList.remove("show");
+  }
+
+  if(infoCloseBtn) infoCloseBtn.addEventListener("click", closeInfoDrawer);
+  if(infoBackdrop) infoBackdrop.addEventListener("click", closeInfoDrawer);
+
+  document.addEventListener("click", (e) => {
+    // 1) Handle table action buttons -> Open Drawer
+    const txBtn = e.target.closest(".tx-actions .btn");
+    if (txBtn) {
+      const tr = txBtn.closest("tr");
+      if (!tr) return;
+      const name = tr.querySelector(".tx-name") ? tr.querySelector(".tx-name").textContent : "Detail";
+      const cat = tr.querySelector(".tx-cat") ? tr.querySelector(".tx-cat").textContent : "";
+      
+      let html = "";
+      html += `<div class="info-drawer-detail"><label>Subject</label><p>${name}</p></div>`;
+      html += `<div class="info-drawer-detail"><label>Context</label><p>${cat}</p></div>`;
+      html += `<div class="info-drawer-detail"><label>Manage Options</label><div style="display:flex; gap:10px; margin-top: 10px;"><button class="btn btn-primary btn-sm">Confirm Action</button><button class="btn btn-ghost btn-sm">Review Logs</button></div></div>`;
+      
+      openInfoDrawer("Record Details", html);
+      return;
+    }
+    
+    // 2) Handle insight card buttons -> Open Drawer
+    const insightBtn = e.target.closest(".dash-insight-body .btn");
+    if (insightBtn) {
+       const article = insightBtn.closest(".dash-insight-card");
+       const title = article.querySelector("h4").textContent;
+       const desc = article.querySelector("p").textContent;
+       openInfoDrawer(title, `<div class="info-drawer-detail"><label>Overview</label><p>${desc}</p></div><button class="btn btn-primary btn-block">Proceed</button>`);
+       return;
+    }
+
+    // 3) Handle generic buttons -> Redirect to 404
+    const btn = e.target.closest("button.btn");
+    if (btn) {
+       // If it's not a sidebar nav link, logout button, or an active state button, redirect to 404
+       if (!btn.classList.contains("dash-nav-link") && btn.id !== "settings-logout-btn" && !btn.classList.contains("is-active")) {
+           window.location.href = "404.html";
+       }
+    }
+  });
+
+</script>
+</body>
+</html>

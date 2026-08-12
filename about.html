@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us — Digital Wallet Frontend</title>
+<meta name="description" content="Learn about Digital Wallet Frontend by Stackly — the secure platform for transfers, virtual cards, savings vaults, and real-time money management." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+<div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
+  <img class="page-loader__logo" src="assets/logo.webp" alt="Stackly" />
+  <svg class="page-loader__spinner" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="page-loader__track" cx="24" cy="24" r="20" />
+    <circle class="page-loader__progress" cx="24" cy="24" r="20" />
+  </svg>
+  <p class="page-loader__text">Loading</p>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<main>
+  <!-- About Hero -->
+  <section class="hero" style="position: relative; width: 100%; padding: 120px 24px 80px; background-image: url('assets/about_new_hero.webp'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid var(--border);">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 7, 18, 0.45) 0%, rgba(3, 7, 18, 0.88) 100%); z-index: 1;"></div><div class="container" style="position: relative; z-index: 2; max-width: 850px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <span class="eyebrow" style="color: var(--accent); background: var(--success-bg); border-color: rgba(var(--accent-rgb), 0.25); margin: 0 auto 20px; display: table;">About Stackly</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 700; color: #ffffff; margin-bottom: 18px; line-height: 1.15;">Money management built for clarity and speed</h1>
+        <p style="font-size: 1.12rem; color: rgba(255, 255, 255, 0.9); margin: 0; line-height: 1.65; font-weight: 500;">
+          Stackly brings global transfers, high-yield vaults, and virtual cards into one secure dashboard — so you can move, save, and spend without friction.
+        </p>
+      </div>
+  </section>
+
+  <div class="container section-tight">
+
+    <!-- Mission -->
+    <div class="grid grid-2" style="align-items: center; gap: 48px; margin-bottom: 64px;">
+      <div>
+        <span class="eyebrow" style="margin-bottom: 16px;">Our mission</span>
+        <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 16px;">One interface for every balance, card, and payment</h2>
+        <p style="font-size: 1.02rem; color: var(--text); line-height: 1.65;">
+          We started Stackly to replace fragmented banking apps with a single, trustworthy experience. Transfers settle in seconds, savings grow in dedicated vaults, and cards can be issued or frozen from the same screen.
+        </p>
+        <p style="margin-bottom: 0; line-height: 1.65;">
+          From first-time users to growing teams, the platform is designed to feel calm, transparent, and always available — with bank-grade security behind every action.
+        </p>
+      </div>
+      <div>
+        <img src="assets/about_new_mission.webp" alt="Person managing digital payments on a mobile device" style="width: 100%; height: 360px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);" />
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card" style="background: linear-gradient(135deg, var(--surface), var(--surface-2)); margin-bottom: 64px;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 8px; text-align: center;">Trusted by people who move money daily</h2>
+      <p style="text-align: center; margin-bottom: 28px; font-size: 0.92rem;">A snapshot of the Digital Wallet Frontend platform in production.</p>
+      <div class="grid grid-3">
+        <div class="hero-stat" style="text-align: center;">
+          <div class="num" style="font-size: 2.1rem; color: var(--accent);">2.4M+</div>
+          <div class="label" style="font-size: 0.88rem;">Wallets created</div>
+        </div>
+        <div class="hero-stat" style="text-align: center;">
+          <div class="num" style="font-size: 2.1rem; color: var(--accent-2);">$12B+</div>
+          <div class="label" style="font-size: 0.88rem;">Annual transaction volume</div>
+        </div>
+        <div class="hero-stat" style="text-align: center;">
+          <div class="num" style="font-size: 2.1rem; color: var(--accent);">99.98%</div>
+          <div class="label" style="font-size: 0.88rem;">Platform uptime</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What we build — 3×2 product stack -->
+    <div style="margin-bottom: 64px;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto 36px;">
+        <span class="eyebrow" style="margin: 0 auto 16px; display: table;">What we build</span>
+        <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 12px;">The Digital Wallet Frontend product stack</h2>
+        <p style="margin: 0;">Everything you need to hold balances, pay vendors, and track spending — without switching tools.</p>
+      </div>
+
+      <div class="grid grid-3" style="width: 100%;">
+
+        <div class="card reveal reveal-left" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/about_new_transfers.webp" alt="Instant transfers" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Instant transfers</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Send domestic and cross-border payments in seconds with live status and clear settlement times.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Learn more</a>
+          </div>
+        </div>
+
+        <div class="card reveal reveal-up" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.1s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/feat_new_cards.webp" alt="Virtual and physical cards" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Virtual &amp; physical cards</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Issue a virtual card instantly or order a physical card — freeze, limit, and control spending anytime.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">View cards</a>
+          </div>
+        </div>
+
+        <div class="card reveal reveal-right" style="display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); height: 100%; transition-delay: 0.2s;">
+          <div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden;">
+            <img src="assets/feat_new_savings.webp" alt="High-yield savings vaults" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">High-yield savings vaults</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.45;">Park surplus balance in dedicated vaults with clear APY and instant access when you need funds.</p>
+            </div>
+            <a href="404.html" class="btn btn-ghost" style="align-self: flex-start; padding: 6px 12px; font-size: 0.85rem;">Start saving</a>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <div style="margin-bottom: 64px;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 12px; text-align: center;">Our core values</h2>
+      <p style="text-align: center; max-width: 52ch; margin: 0 auto 32px;">Principles that shape every screen, API call, and support conversation in Digital Wallet Frontend.</p>
+      <div class="grid grid-3">
+        <div class="card feature-card reveal reveal-left" style="text-align: left;">
+          <div class="icon-badge" id="about-icon-shield"></div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Security first</h3>
+          <p style="font-size: 0.9rem; margin: 0;">AES-256 encryption, biometric locks, and hardware-backed session keys protect credentials and balances by default.</p>
+        </div>
+        <div class="card feature-card reveal reveal-up" style="text-align: left; transition-delay: 0.1s;">
+          <div class="icon-badge" id="about-icon-globe"></div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Absolute clarity</h3>
+          <p style="font-size: 0.9rem; margin: 0;">No hidden maintenance fees or surprise FX markups. Rates, limits, and statuses are shown in plain language.</p>
+        </div>
+        <div class="card feature-card reveal reveal-right" style="text-align: left; transition-delay: 0.2s;">
+          <div class="icon-badge" id="about-icon-bolt"></div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Instant everything</h3>
+          <p style="font-size: 0.9rem; margin: 0;">From card creation to remittances, infrastructure is built for real-time processing — not overnight batches.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security & trust -->
+    <div class="grid grid-2" style="align-items: center; gap: 48px; margin-bottom: 64px;">
+      <div>
+        <img src="assets/feat_new_security.webp" alt="Secure payment card and digital wallet protection" style="width: 100%; height: 340px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);" />
+      </div>
+      <div>
+        <span class="eyebrow" style="margin-bottom: 16px;">Trust &amp; compliance</span>
+        <h2 style="font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 14px;">Security is part of the product, not an add-on</h2>
+        <p style="color: var(--text); line-height: 1.65;">Every login, transfer, and card action runs through multi-factor checks. Customer funds are held with regulated partners and kept separate from operating capital.</p>
+        <p style="margin-bottom: 0; line-height: 1.65;">We align with regional banking requirements and PCI-DSS practices so Digital Wallet Frontend stays safe as volume grows.</p>
+      </div>
+    </div>
+
+    <!-- Journey timeline -->
+    <div style="margin-bottom: 64px; border-top: 1px solid var(--border); padding-top: 48px;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 12px; text-align: center;">Our journey</h2>
+      <p style="text-align: center; max-width: 48ch; margin: 0 auto 36px;">From a focused wallet prototype to a full digital money platform.</p>
+      <div class="grid grid-3">
+        <div class="card reveal reveal-left">
+          <div class="step-index" style="margin-bottom: 10px;">01 — Launch</div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Wallet &amp; transfers</h3>
+          <p style="font-size: 0.88rem; margin: 0;">Shipped the first Digital Wallet Frontend experience with balances, peer transfers, and live transaction history.</p>
+        </div>
+        <div class="card reveal reveal-up" style="transition-delay: 0.1s;">
+          <div class="step-index" style="margin-bottom: 10px;">02 — Expand</div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Cards &amp; vaults</h3>
+          <p style="font-size: 0.88rem; margin: 0;">Added instant virtual cards, physical card options, and high-yield savings pockets for everyday goals.</p>
+        </div>
+        <div class="card reveal reveal-right" style="transition-delay: 0.2s;">
+          <div class="step-index" style="margin-bottom: 10px;">03 — Scale</div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Global reach</h3>
+          <p style="font-size: 0.88rem; margin: 0;">Opened multi-currency pockets and low-cost remittance routes across 180+ supported corridors.</p>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <!-- Product Philosophy -->
+    <div class="grid grid-2" style="align-items: center; gap: 48px; margin-bottom: 64px;">
+      <div style="order: 2;">
+        <span class="eyebrow" style="margin-bottom: 16px;">Product Philosophy</span>
+        <h2 style="font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 14px;">Design driven by radical simplicity</h2>
+        <p style="color: var(--text); line-height: 1.65;">We believe that managing finances shouldn't require a manual. Every pixel in the Stackly app is carefully considered to reduce cognitive load and prevent errors.</p>
+        <p style="margin-bottom: 0; line-height: 1.65;">From zero-latency UI updates to human-readable error messages, we engineer confidence into the very fabric of our digital wallet.</p>
+      </div>
+      <div style="order: 1;">
+        <img src="assets/feat_new_controls.webp" alt="Product design philosophy" style="width: 100%; height: 340px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);" />
+      </div>
+    </div>
+
+    <!-- Leadership / support team -->
+    <div style="border-top: 1px solid var(--border); padding-top: 48px; margin-bottom: 56px;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 12px; text-align: center;">Leadership &amp; support</h2>
+      <p style="text-align: center; max-width: 50ch; margin: 0 auto 36px;">People behind the product experience and the customers who rely on it.</p>
+      <div class="grid grid-3" style="gap: 24px;">
+        <div class="card reveal reveal-left" style="display: flex; gap: 20px; align-items: center; background: var(--surface-2);">
+          <img src="assets/aditi.webp" alt="Aditi Sharma" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0;" />
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Aditi Sharma</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--accent);">Head of Customer Support</p>
+            <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--text-muted);">Leads security compliance and instant-resolution playbooks for wallet users.</p>
+          </div>
+        </div>
+        <div class="card reveal reveal-up" style="display: flex; gap: 20px; align-items: center; background: var(--surface-2); transition-delay: 0.1s;">
+          <img src="assets/rohan_avatar_pro.webp" alt="Rohan Mehta" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-2); flex-shrink: 0;" />
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Rohan Mehta</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--accent-2);">Customer Success Specialist</p>
+            <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--text-muted);">Specializes in cross-border settlements and business payout workflows.</p>
+          </div>
+        </div>
+        <div class="card reveal reveal-right" style="display: flex; gap: 20px; align-items: center; background: var(--surface-2); transition-delay: 0.2s;">
+          <img src="assets/priya_avatar.webp" alt="Priya Nair" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0;" />
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Priya Nair</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--accent);">Product Design Lead</p>
+            <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--text-muted);">Owns the Digital Wallet Frontend experience — from onboarding to dashboard clarity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; background: linear-gradient(135deg, var(--surface), var(--surface-2)); margin-bottom: 24px;">
+      <div>
+        <h2 style="font-size: 1.4rem; margin-bottom: 6px;">Ready to try Digital Wallet Frontend?</h2>
+        <p style="margin: 0;">Open a wallet in under a minute — free to start, built for everyday money movement.</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="404.html" class="btn btn-primary">Create free account</a>
+        <a href="404.html" class="btn btn-ghost">Explore features</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script>
+  renderNav("about");
+  renderFooter();
+  document.getElementById("about-icon-shield").innerHTML = Icons.shield;
+  document.getElementById("about-icon-globe").innerHTML = Icons.globe;
+  document.getElementById("about-icon-bolt").innerHTML = Icons.bolt;
+</script>
+</body>
+</html>
+
